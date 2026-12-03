@@ -101,25 +101,13 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 <script>
 document.querySelectorAll('[data-smart-email]').forEach(link => {
   link.addEventListener('click', function(e) {
-    const email = this.dataset.smartEmail;
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-    if (!isMobile) return;
-
+    if (isMobile) return;
     e.preventDefault();
-
-    const isAndroid = /Android/i.test(navigator.userAgent);
-
-    if (isAndroid) {
-      window.location.href =
-        'intent://compose?to=' + encodeURIComponent(email) +
-        '#Intent;scheme=googlegmail;package=com.google.android.gm;end';
-    } else {
-      window.location.href =
-        'googlegmail://co?to=' + encodeURIComponent(email);
-    }
+    const email = this.dataset.smartEmail;
+    const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email);
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
   });
 });
 </script>
-</body>
 </body></html>
